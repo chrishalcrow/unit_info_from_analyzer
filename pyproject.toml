@@ -1,0 +1,26 @@
+[project]
+name = "unit_info_from_analyzer"
+version = "0.1.0"
+description = "Repackage a spikeinterface SortingAnalyzer into a per-unit zarr store"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "spikeinterface",
+    "numpy",
+    "zarr>=3",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+]
+
+[project.optional-dependencies]
+s3 = ["s3fs"]
+test = ["pytest", "scipy"]
+
+[project.scripts]
+unit-info-from-analyzer = "unit_info_from_analyzer:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["unit_info_from_analyzer"]
